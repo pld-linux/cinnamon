@@ -1,5 +1,5 @@
---- cinnamon-6.4.2/files/usr/share/cinnamon/cinnamon-settings/bin/capi.py.orig	2024-12-05 12:58:41.000000000 +0100
-+++ cinnamon-6.4.2/files/usr/share/cinnamon/cinnamon-settings/bin/capi.py	2024-12-08 19:46:33.273886993 +0100
+--- cinnamon-6.6.7/files/usr/share/cinnamon/cinnamon-settings/bin/capi.py.orig	2026-02-09 17:24:02.000000000 +0100
++++ cinnamon-6.6.7/files/usr/share/cinnamon/cinnamon-settings/bin/capi.py	2026-03-30 21:52:46.283163551 +0200
 @@ -15,9 +15,7 @@
  # You should have received a copy of the GNU General Public License
  # along with this program.  If not, see http://www.gnu.org/licenses/
@@ -25,9 +25,9 @@
 -        x86archs = ["i386", "i486", "i586", "i686"]
 -        if architecture in x86archs:
 -            for arch in x86archs:
--                paths += ["/usr/lib/%s" % arch]
+-                paths += [f"/usr/lib/{arch}"]
 -        else:
--            paths += ["/usr/lib/%s" % architecture]
+-            paths += [f"/usr/lib/{architecture}"]
 +        paths = ["/usr/lib", "/usr/lib64", "/usr/libx32"]
  
          for path in paths:

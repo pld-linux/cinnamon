@@ -2,26 +2,27 @@
 # Conditional build:
 %bcond_without	apidocs	# API documentation
 
-%define	translations_version	6.4.2
+%define	translations_version	6.6.2
 %define	cinnamon_desktop_ver	2.4.0
 %define	cinnamon_menus_ver	4.8.0
 %define	cjs_ver			4.8.0
+%define	gcr_ver			3.7.5
 %define	gi_ver			1.34.2
-%define	glib_ver		1:2.52.0
-%define	muffin_ver		5.2.0
+%define	glib_ver		1:2.79.2
+%define	muffin_ver		6.6.0
 Summary:	Window management and application launching for Cinnamon
 Summary(pl.UTF-8):	Zarządzanie oknami i uruchamianie aplikacji dla środowiska Cinnamon
 Name:		cinnamon
-Version:	6.4.8
-Release:	5
+Version:	6.6.7
+Release:	1
 License:	GPL v2+ and LGPL v2+
 Group:		X11/Applications
 #Source0Download: https://github.com/linuxmint/Cinnamon/tags
 Source0:	https://github.com/linuxmint/Cinnamon/archive/%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	45676295cda5162c68876ef0db2b466d
+# Source0-md5:	3e377e00cf6ac0250af6e21a229249cf
 #Source1Download: https://github.com/linuxmint/cinnamon-translations/tags
 Source1:	https://github.com/linuxmint/cinnamon-translations/archive/%{translations_version}/cinnamon-translations-%{translations_version}.tar.gz
-# Source1-md5:	2a92606a2dcdc696889f08edd12f6bb6
+# Source1-md5:	56b012e29677ac11d2f208caed30c8d6
 Source2:	polkit-%{name}-authentication-agent-1.desktop
 Source3:	%{name}-common.gschema.override
 Source4:	%{name}-apps.gschema.override
@@ -42,6 +43,7 @@ BuildRequires:	cinnamon-menus-devel >= %{cinnamon_menus_ver}
 BuildRequires:	cjs-devel >= %{cjs_ver}
 BuildRequires:	dbus-devel
 BuildRequires:	desktop-file-utils
+BuildRequires:	gcr-devel >= %{gcr_ver}
 BuildRequires:	gettext-tools
 BuildRequires:	glib2-devel >= %{glib_ver}
 BuildRequires:	gobject-introspection-devel >= %{gi_ver}
@@ -65,6 +67,7 @@ BuildRequires:	xapps-devel >= 2.6.0
 BuildRequires:	xorg-lib-libX11-devel
 BuildRequires:	xorg-lib-libXfixes-devel
 Requires:	NetworkManager-libs >= 2:1.10.4
+Requires:	gcr-libs >= %{gcr_ver}
 Requires:	glib2 >= %{glib_ver}
 Requires:	muffin >= %{muffin_ver}
 # wrapper script uses to restart old GNOME session if run --replace
@@ -260,8 +263,8 @@ fi
 %attr(755,root,root) %{_bindir}/xlet-about-dialog
 %attr(755,root,root) %{_bindir}/xlet-settings
 %dir %{_libdir}/cinnamon
-%attr(755,root,root) %{_libdir}/cinnamon/libcinnamon.so
-%attr(755,root,root) %{_libdir}/cinnamon/libst.so
+%{_libdir}/cinnamon/libcinnamon.so
+%{_libdir}/cinnamon/libst.so
 %{_libdir}/cinnamon/Cinnamon-0.1.typelib
 %{_libdir}/cinnamon/St-1.0.typelib
 %attr(755,root,root) %{_libexecdir}/cinnamon-calendar-server.py
@@ -290,12 +293,12 @@ fi
 %{_datadir}/cinnamon/cinnamon-slideshow
 %{_datadir}/cinnamon/desklets
 %{_datadir}/cinnamon/faces
-%{_datadir}/cinnamon/icons
 %{_datadir}/cinnamon/js
 %{_datadir}/cinnamon/search_providers
 %{_datadir}/cinnamon/sounds
 %{_datadir}/cinnamon/theme
 %{_datadir}/cinnamon/thumbnails
+%{_datadir}/cinnamon/cinnamon-osk-layouts.gresource
 %dir %{_datadir}/cinnamon-session/sessions
 %{_datadir}/cinnamon-session/sessions/cinnamon.session
 %{_datadir}/cinnamon-session/sessions/cinnamon-wayland.session
@@ -325,11 +328,6 @@ fi
 %{_iconsdir}/hicolor/24x24/actions/cinnamon-hc-*-click.png
 %{_iconsdir}/hicolor/scalable/actions/cinnamon-caps-lock-*symbolic.svg
 %{_iconsdir}/hicolor/scalable/actions/cinnamon-num-lock-*symbolic.svg
-%{_iconsdir}/hicolor/scalable/actions/list-edit-symbolic.svg
-%{_iconsdir}/hicolor/scalable/actions/pan-*-symbolic.svg
-%{_iconsdir}/hicolor/scalable/actions/pan-*-symbolic-rtl.svg
-%{_iconsdir}/hicolor/scalable/actions/view-conceal-symbolic.svg
-%{_iconsdir}/hicolor/scalable/actions/view-reveal-symbolic.svg
 %{_iconsdir}/hicolor/scalable/apps/cinnamon.svg
 %{_iconsdir}/hicolor/scalable/apps/cinnamon-panel-launcher.svg
 %{_iconsdir}/hicolor/scalable/apps/cinnamon-symbolic.svg
@@ -343,7 +341,6 @@ fi
 %{_iconsdir}/hicolor/scalable/devices/audio-speaker-*.svg
 %{_iconsdir}/hicolor/scalable/devices/audio-subwoofer.svg
 %{_iconsdir}/hicolor/scalable/devices/bluetooth.svg
-%{_iconsdir}/hicolor/scalable/devices/cpu-symbolic.svg
 %{_iconsdir}/hicolor/scalable/emblems/cs-xlet-*.svg
 %{_mandir}/man1/cinnamon.1*
 %{_mandir}/man1/cinnamon-launcher.1*
