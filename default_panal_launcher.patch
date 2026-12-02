@@ -1,10 +1,10 @@
---- cinnamon-6.4.2/files/usr/share/cinnamon/applets/grouped-window-list@cinnamon.org/settings-schema.json.orig	2024-12-08 20:43:42.905307085 +0100
-+++ cinnamon-6.4.2/files/usr/share/cinnamon/applets/grouped-window-list@cinnamon.org/settings-schema.json	2024-12-08 20:44:44.941637672 +0100
-@@ -308,6 +308,6 @@
+--- cinnamon-6.8.4/files/usr/share/cinnamon/applets/grouped-window-list@cinnamon.org/settings-schema.json.orig	2026-11-20 18:43:21.000000000 +0100
++++ cinnamon-6.8.4/files/usr/share/cinnamon/applets/grouped-window-list@cinnamon.org/settings-schema.json	2026-12-02 16:29:51.184297649 +0100
+@@ -318,6 +318,6 @@
  
    "pinned-apps": {
      "type": "generic",
--    "default": ["nemo.desktop", "firefox.desktop", "org.gnome.Terminal.desktop"]
-+    "default": ["nemo.desktop", "firefox.desktop", "thunderbird.desktop", "org.gnome.Terminal.desktop"]
+-    "default": ["nemo.desktop", "firefox.desktop", "org.x.velocitty.desktop"]
++    "default": ["nemo.desktop", "firefox.desktop", "thunderbird.desktop", "org.x.velocitty.desktop"]
    }
  }
